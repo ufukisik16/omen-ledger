@@ -72,9 +72,9 @@ button, select { font: inherit; color: inherit; border-radius: 0; }
 .plain { min-height: 44px; padding: 0; border: 0; background: none; text-align: left; text-decoration: underline 1px; text-underline-offset: 0.22em; cursor: pointer; }
 
 /* The title page */
-.title { padding-bottom: 2.5rem; text-align: center; }
+.title { padding-bottom: 2rem; text-align: center; }
 .plate {
-  width: min(100%, 105svh);
+  width: min(100%, 98svh);
   aspect-ratio: 2.2;
   margin-inline: auto;
   background: var(--ink);
@@ -89,9 +89,10 @@ button, select { font: inherit; color: inherit; border-radius: 0; }
 }
 .title p { width: min(34rem, 100% - 2.5rem); margin-inline: auto; }
 .title em { white-space: nowrap; }
-.what { margin-top: 0.5rem; font-size: 1.2rem; line-height: 1.35; text-wrap: balance; }
-.warning { width: min(34rem, 100% - 2.5rem); margin: 1rem auto 1.2rem; padding-top: 0.9rem; border-top: 1px solid var(--red); }
+.what { margin-top: 1.1rem; font-size: 1.2rem; line-height: 1.35; text-wrap: balance; }
+.warning { width: min(34rem, 100% - 2.5rem); margin: 1.4rem auto 1.6rem; padding-top: 1.3rem; border-top: 1px solid var(--red); }
 .warning p { width: auto; text-wrap: balance; }
+.warning p + p { margin-top: 0.4rem; }
 
 /* The Pequod, let down behind the sea as the omens are opened */
 .pequod { position: absolute; top: 1.6rem; right: var(--edge); width: var(--ship); aspect-ratio: 880 / 720; pointer-events: none; }
@@ -111,7 +112,8 @@ button, select { font: inherit; color: inherit; border-radius: 0; }
 .ledger { --edge: max(1.25rem, (100% - 66rem) / 2); --ship: 22rem; position: relative; padding: 2.2rem max(1.25rem, (100% - 66rem) / 2) 5rem; }
 .ledger h1 { font: 400 2.6rem/1.1 var(--title); }
 .ledger header, .first { padding-right: calc(var(--ship) + 1.5rem); }
-.ledger header p { max-width: 46rem; margin-top: 0.4rem; }
+.ledger header p { max-width: 46rem; margin-top: 0.6rem; }
+.ledger header h1 + p { margin-top: 1.1rem; }
 .unchecked { font-style: italic; color: var(--quiet); }
 .ledger h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
 .first { margin-top: 2.4rem; }
@@ -120,10 +122,10 @@ button, select { font: inherit; color: inherit; border-radius: 0; }
 .first ul { display: flex; flex-wrap: wrap; column-gap: 2rem; }
 .first a { display: flex; align-items: center; min-height: 44px; }
 .ledger section + section { margin-top: 2.4rem; }
-.filters { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.8rem 1.5rem; margin-top: 0.8rem; }
+.filters { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1.1rem 1.5rem; margin-top: 1.2rem; }
 .filters > div { min-width: 0; }
 .filters label { display: block; }
-.filters label { margin-bottom: 0.2rem; font-weight: 700; }
+.filters label { margin-bottom: 0.4rem; font-weight: 700; }
 .filters :focus-visible { outline-offset: 0; }
 .filters ::-webkit-search-cancel-button { filter: grayscale(1) brightness(0.4); cursor: pointer; }
 .filters select, .filters input { width: 100%; min-height: 3rem; padding: 0.2rem 0.6rem; border: 1px solid var(--ink); border-radius: 0; background: #fbfdfd; color: inherit; font: inherit; }
@@ -134,8 +136,8 @@ button, select { font: inherit; color: inherit; border-radius: 0; }
   text-overflow: ellipsis;
 }
 .filters ::placeholder { color: var(--quiet); opacity: 1; }
-.filters p { margin-top: 0.2rem; font-size: 0.95rem; color: var(--quiet); }
-.count { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; min-height: 44px; margin-top: 0.8rem; }
+.filters p { margin-top: 0.45rem; font-size: 0.95rem; color: var(--quiet); }
+.count { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; min-height: 44px; margin-block: 0.8rem 0.5rem; }
 
 .row { position: relative; display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) 13rem 8.5rem; border-bottom: 1px solid var(--line); }
 .row > * { padding: 1rem 1.2rem 1.1rem; }
@@ -153,7 +155,7 @@ li .unopened { font: 400 1rem/1.55 var(--ours); color: var(--quiet); }
 .row h3 a::after { content: ''; position: absolute; inset: 0; } /* the whole line is the link */
 .row h3 a:focus-visible { outline: 0; }
 .row h3 a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -3px; }
-.said p { margin-top: 0.25rem; font-size: 1.08rem; line-height: 1.5; }
+.said p { margin-top: 0.5rem; font-size: 1.08rem; line-height: 1.5; }
 
 /* A prophecy: one sheet, written twice and cut apart */
 .prophecy { --side: 11rem; --step: 1.6rem; --measure: 51rem; display: flex; flex-direction: column; overflow: clip; background: var(--desk); }
@@ -178,7 +180,7 @@ li .unopened { font: 400 1rem/1.55 var(--ours); color: var(--quiet); }
 .part { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
 .side { padding: 0 var(--step) 1.8rem 0; line-height: 1.4; text-align: right; }
 .side, .side h2 { font-size: 1rem; font-weight: 700; }
-.who { margin-top: 0.2rem; color: var(--quiet); }
+.who { margin-top: 0.4rem; color: var(--quiet); }
 .body { padding: 0 0 2.4rem var(--step); border-left: 3px double var(--red); }
 .body > p { max-width: 36rem; }
 .part:last-child > .body { padding-bottom: 1.6rem; }
@@ -188,8 +190,8 @@ blockquote { max-width: 36rem; margin-top: -0.25rem; font-size: 1.25rem; line-he
 .follow { display: inline-flex; align-items: center; min-height: 44px; }
 .came > * { padding-top: 1.4rem; }
 .came > .side { padding-top: 2.1rem; }
-.verdict { margin-bottom: 0.9rem; font: 400 clamp(2.6rem, 11vw, 3.6rem) / 1.1 var(--title); }
-.joined { margin-top: 0.7rem; color: var(--quiet); }
+.verdict { margin-bottom: 1.5rem; font: 400 clamp(2.6rem, 11vw, 3.6rem) / 1.1 var(--title); }
+.joined { margin-top: 1rem; color: var(--quiet); }
 .ask, .along { color: var(--paper); }
 .ask { padding: 1.4rem 1.25rem 1rem; text-align: center; }
 .ask .act { background: var(--paper); color: var(--ink); }
@@ -198,7 +200,7 @@ blockquote { max-width: 36rem; margin-top: -0.25rem; font-size: 1.25rem; line-he
 .along a { flex: 0 1 48%; min-height: 44px; padding: 0.7rem 0.9rem; border: 1px solid currentColor; line-height: 1.4; text-decoration: none; }
 .along a:hover { background: var(--paper); color: var(--ink); }
 .along a[rel='next'] { margin-left: auto; text-align: right; }
-.along span { display: block; font-weight: 700; }
+.along span { display: block; margin-bottom: 0.3rem; font-weight: 700; }
 
 /* The bar that stays in view, on a prophecy and in a chapter */
 .bar {
@@ -219,8 +221,8 @@ html:is([data-view='entry'], [data-view='chapter']) { scroll-padding-top: 4.5rem
 
 /* A chapter */
 .book article { font-size: 1.1rem; line-height: 1.65; width: min(36rem, 100% - 2.5rem); margin-inline: auto; padding: 2.4rem 0 5rem; }
-.book h1 { margin-bottom: 1.4rem; font-size: clamp(1.8rem, 6vw, 2.4rem); line-height: 1.15; }
-.book h1 span { display: block; margin-bottom: 0.3rem; font: 700 1rem/1.4 var(--ours); }
+.book h1 { margin-bottom: 1.9rem; font-size: clamp(1.8rem, 6vw, 2.4rem); line-height: 1.15; }
+.book h1 span { display: block; margin-bottom: 0.6rem; font: 700 1rem/1.4 var(--ours); }
 .book article p { hyphens: auto; -webkit-hyphens: auto; }
 .book article p + p { text-indent: 1.5em; }
 mark {
@@ -247,14 +249,13 @@ mark {
   .pequod { top: 0.7rem; }
   .ledger header, .first { padding-right: 0; }
   .ledger h1 { padding-right: calc(var(--ship) + 0.4rem); font-size: 2.1rem; }
-  .ledger h1 + p { margin-top: 1rem; }
   .first ul { display: block; }
-  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; }
   .filters > :first-child { grid-column: 1 / -1; }
   /* The columns stack, and the chapter keeps its margin. */
   .row { grid-template-columns: 2.9rem minmax(0, 1fr); }
   .row > .chapter { grid-row: 1 / span 3; padding-right: 0.6rem; }
-  .row > .said, .row > .speaker, .row > .outcome { grid-column: 2; padding: 0 0 0.4rem 0.8rem; border-left: 3px double var(--red); }
+  .row > .said, .row > .speaker, .row > .outcome { grid-column: 2; padding: 0 0 0.6rem 0.8rem; border-left: 3px double var(--red); }
   .row > .said { padding-top: 0.7rem; }
   .row > .speaker { color: var(--quiet); }
   .row > :last-child { padding-bottom: 0.8rem; }
@@ -264,12 +265,12 @@ mark {
   .upper h1, .upper .unchecked { margin-left: 0; }
   .upper { padding-top: 1.4rem; }
   .part { display: block; }
-  .part + .part { margin-top: 2rem; }
+  .part + .part { margin-top: 2.4rem; }
   .side { padding: 0 0 0.7rem; text-align: left; }
-  .who { margin-top: 0; }
+  .who { margin-top: 0.2rem; }
   blockquote, .words blockquote { margin-top: 0; }
   .ours > .body { padding-left: 0; border: 0; } /* our own words stand outside it */
-  .ours > .side { padding-bottom: 0.2rem; }
+  .ours > .side { padding-bottom: 0.5rem; }
   .body, .part:last-child > .body { padding-bottom: 0; }
   .came > .body { padding-top: 0; }
   .came > .side { padding-top: 1.2rem; }
