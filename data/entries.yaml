@@ -1,0 +1,718 @@
+# Every prophecy and omen, held to its word.
+#
+#   chapter   where the words are: a number, or epilogue
+#   speaker   who says them, or what shows them
+#   words     the prophecy, as the book gives it
+#   heard     how it was taken: by, chapter, quote. Left out when the book records no hearing.
+#   outcome   kept, broken or unsettled
+#   proof     where the outcome shows: chapter, quote. An unsettled entry may have none.
+#   joined    stated:   the book itself connects the words to the outcome
+#             inferred: the book gives both, and the reader connects them
+#             (left out when unsettled)
+#   gap       how the keeping differs from the hearing. Only for a kept prophecy that was heard
+#             one way and kept another. Being disbelieved is not a gap.
+#   note      what to notice
+#   checked   true once a person has read the entry against the book
+#
+# Every quotation must be found exactly once in its chapter. `npm run check` tests that.
+# Entries stand in the book's order.
+
+- id: coffin-inn
+  title: The innkeeper’s name
+  chapter: 2
+  speaker: The sign of the Spouter Inn
+  words: “The Spouter Inn:—Peter Coffin.”
+  heard:
+    by: Ishmael
+    chapter: 2
+    quote: But it is a common name in Nantucket, they say
+  outcome: kept
+  proof:
+    - chapter: epilogue
+      quote: Buoyed up by that coffin, for almost one whole day and night, I floated on a soft and dirgelike main.
+  joined: inferred
+  gap: He reads a bad omen and shrugs it off. A coffin does take him in at the end, and it saves his life.
+  note: Peter Coffin gives Ishmael his first bed of the voyage. Queequeg’s coffin gives him the last.
+  checked: false
+
+- id: two-horns
+  title: One for Queequeg, and one for me
+  chapter: 15
+  speaker: An old top-mast outside the Try Pots
+  words: yes, two of them, one for Queequeg, and one for me
+  heard:
+    by: Ishmael
+    chapter: 15
+    quote: Are these last throwing out oblique hints touching Tophet?
+  outcome: broken
+  proof:
+    - chapter: 135
+      quote: the pagan harpooneers still maintained their sinking lookouts on the sea
+    - chapter: epilogue
+      quote: one did survive the wreck
+  joined: inferred
+  note: Neither of them hangs. The man who will be caught by the neck has not yet appeared, and when he hears of hemp he too will think of a gallows.
+  checked: false
+
+- id: tistig
+  title: A wicked name
+  chapter: 16
+  speaker: Tistig of Gayhead, as Captain Peleg reports her
+  words: the name would somehow prove prophetic
+  heard:
+    by: Captain Peleg
+    chapter: 16
+    quote: I wish to warn thee. It’s a lie.
+  outcome: unsettled
+  proof:
+    - chapter: 135
+      quote: whether these sharks swim to feast on the whale or on Ahab?
+  note: Ishmael has just recalled that dogs licked the first Ahab’s blood. On the last day the sharks follow Ahab’s boat and leave the others alone. Ahab asks the question himself, and the book does not answer it.
+  checked: false
+
+- id: left-arm
+  title: Elijah’s left arm
+  chapter: 19
+  speaker: Elijah
+  words: when Captain Ahab is all right, then this left arm of mine will be all right; not before.
+  heard:
+    by: Ishmael
+    chapter: 19
+    quote: it seems to me that you must be a little damaged in the head
+  outcome: unsettled
+  note: The book never says what ails the arm, or whether it mends.
+  checked: false
+
+- id: some-sailors
+  title: As well these as any other men
+  chapter: 19
+  speaker: Elijah
+  words: some sailors or other must go with him, I suppose; as well these as any other men, God pity ’em!
+  heard:
+    by: Ishmael and Queequeg
+    chapter: 19
+    quote: he was nothing but a humbug, trying to be a bugbear
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: carried the smallest chip of the Pequod out of sight
+  joined: inferred
+  note: He pities them before he has said what for. In the next breath he says he is sorry he stopped them.
+  checked: false
+
+- id: grand-jury
+  title: Before the Grand Jury
+  chapter: 21
+  speaker: Elijah
+  words: Shan’t see ye again very soon, I guess; unless it’s before the Grand Jury.
+  heard:
+    by: Ishmael
+    chapter: 21
+    quote: with these cracked words he finally departed
+  outcome: unsettled
+  note: The book shows no later meeting and no inquiry. If there were one, it would have a single witness.
+  checked: false
+
+- id: hot-supper
+  title: A hot supper in three years
+  chapter: 22
+  speaker: Captain Peleg
+  words: this day three years I’ll have a hot supper smoking for ye in old Nantucket
+  outcome: broken
+  proof:
+    - chapter: 135
+      quote: then all collapsed, and the great shroud of the sea rolled on as it rolled five thousand years ago
+  joined: inferred
+  note: The only forecast the ship is given with a date on it. He says it to the three mates by name, and all three are lost.
+  checked: false
+
+- id: birthmark
+  title: From crown to sole
+  chapter: 28
+  speaker: The old Manxman
+  words: whoever should do that last office for the dead, would find a birth-mark on him from crown to sole
+  heard:
+    by: The crew
+    chapter: 28
+    quote: no white sailor seriously contradicted him
+  outcome: unsettled
+  proof:
+    - chapter: 135
+      quote: he was shot out of the boat, ere the crew knew he was gone
+  note: Nobody ever lays Ahab out, so nobody can look. The Manxman had muttered that this “might hardly come to pass”, and that much proves right.
+  checked: false
+
+- id: god-hunt-us
+  title: The oath on the quarter-deck
+  chapter: 36
+  speaker: Ahab
+  words: God hunt us all, if we do not hunt Moby Dick to his death!
+  heard:
+    by: The harpooneers
+    chapter: 36
+    quote: to cries and maledictions against the white whale, the spirits were simultaneously quaffed down with a hiss
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: Retribution, swift vengeance, eternal malice were in his whole aspect
+  joined: inferred
+  gap: They drink it as a curse on the whale. The curse in it is on themselves, and in the end the whale comes for them.
+  note: The penalty falls due because the condition fails. They never do hunt him to his death.
+  checked: false
+
+- id: dismembered
+  title: That I should be dismembered
+  chapter: 37
+  speaker: Someone the book never names, as Ahab repeats it
+  words: The prophecy was that I should be dismembered
+  heard:
+    by: Ahab
+    chapter: 37
+    quote: and—Aye! I lost this leg.
+  outcome: kept
+  proof:
+    - chapter: 41
+      quote: Moby Dick had reaped away Ahab’s leg, as a mower a blade of grass in the field
+    - chapter: 134
+      quote: thy very leg once more snatched from under thee
+  joined: stated
+  gap: He files it under things that have already happened. The whale takes his leg a second time.
+  note: Elijah knew of this prophecy too, in chapter 19. The second leg is ivory, but it is Starbuck who says “once more”.
+  checked: false
+
+- id: dismemberer
+  title: The prophet and the fulfiller
+  chapter: 37
+  speaker: Ahab
+  words: I now prophesy that I will dismember my dismemberer.
+  heard:
+    by: Ahab
+    chapter: 37
+    quote: Now, then, be the prophet and the fulfiller one.
+  outcome: broken
+  proof:
+    - chapter: 135
+      quote: The harpoon was darted; the stricken whale flew forward
+  joined: inferred
+  note: The one prophecy in the book whose speaker undertakes to keep it himself.
+  checked: false
+
+- id: go-laughing
+  title: I’ll go to it laughing
+  chapter: 39
+  speaker: Stubb
+  words: I know not all that may be coming, but be it what it will, I’ll go to it laughing.
+  heard:
+    by: Stubb
+    chapter: 39
+    quote: a laugh’s the wisest, easiest answer to all that’s queer
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: I grin at thee, thou grinning whale! Look ye, sun, moon, and stars!
+  joined: inferred
+  note: Ninety-six chapters later he keeps his promise, or nearly. It is a grin, with “Oh, oh! oh, oh!” in the middle of it.
+  checked: false
+
+- id: squid
+  title: The great live squid
+  chapter: 59
+  speaker: Starbuck
+  words: “The great live squid, which, they say, few whale-ships ever beheld, and returned to their ports to tell of it.”
+  heard:
+    by: Queequeg
+    chapter: 61
+    quote: “then you quick see him ’parm whale.”
+  outcome: kept
+  proof:
+    - chapter: 61
+      quote: a gigantic Sperm Whale lay rolling in the water
+    - chapter: 135
+      quote: carried the smallest chip of the Pequod out of sight
+  joined: inferred
+  gap: Queequeg takes the squid as a sign of good hunting, and has his whale the next day. Starbuck’s meaning takes seventy-six chapters longer.
+  note: One sign, two readings, and both come true.
+  checked: false
+
+- id: macey
+  title: The sacrilegious assailants
+  chapter: 71
+  speaker: Gabriel, of the Jeroboam
+  words: prophecies of speedy doom to the sacrilegious assailants of his divinity
+  heard:
+    by: His disciples
+    chapter: 71
+    quote: believed that he had specifically fore-announced it
+  outcome: kept
+  proof:
+    - chapter: 71
+      quote: but the mate for ever sank
+  joined: stated
+  note: Ishmael refuses to be impressed. It was “only making a general prophecy, which any one might have done”, with a wide margin to hit. The warning applies to every entry here.
+  checked: false
+
+- id: that-way
+  title: The dead man’s letter
+  chapter: 71
+  speaker: Gabriel, of the Jeroboam
+  words: thou art soon going that way
+  heard:
+    by: Ahab
+    chapter: 71
+    quote: “Curses throttle thee!”
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: the flying turn caught him round the neck
+  joined: inferred
+  note: Ahab answers with a curse on the prophet’s throat. It is his own that is caught.
+  checked: false
+
+- id: never-capsize
+  title: The charm of the two heads
+  chapter: 73
+  speaker: Fedallah, as Flask reports him
+  words: that ship can never afterwards capsize
+  heard:
+    by: Flask
+    chapter: 73
+    quote: he seems to know all about ships’ charms
+  outcome: kept
+  proof:
+    - chapter: 81
+      quote: the ship seemed on the point of going over
+    - chapter: 135
+      quote: leaving a few inches of the erect spar yet visible
+  joined: inferred
+  gap: It sounds like a promise that the ship is safe. It promises only that she will not turn over, and she goes down with her mast upright.
+  note: Eight chapters after the charm a sinking whale drags her almost over, and she rights herself. What sinks her is a hole in the bow. Fedallah’s other promises work the same way.
+  checked: false
+
+- id: month-and-a-day
+  title: The horse-shoe sign
+  chapter: 99
+  speaker: The old Manxman
+  words: “If the White Whale be raised, it must be in a month and a day, when the sun stands in some one of these signs.
+  heard:
+    by: Stubb
+    chapter: 99
+    quote: “There’s another rendering now; but still one text.
+  outcome: unsettled
+  proof:
+    - chapter: 133
+      quote: A hump like a snow-hill! It is Moby Dick!
+  note: The whale is raised, but the chapter gives no date to test him by.
+  checked: false
+
+- id: nailed-to-the-mast
+  title: When aught’s nailed to the mast
+  chapter: 99
+  speaker: Pip
+  words: when aught’s nailed to the mast it’s a sign that things grow desperate
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: in the act of nailing the flag faster and yet faster to the subsiding spar
+  joined: inferred
+  note: Pip means the doubloon. The second thing nailed there is Ahab’s flag, by a man already under water. Stubb has been eavesdropping on everyone at the mast, and walks off just before Pip says this.
+  checked: false
+
+- id: fish-up-this-mast
+  title: When they fish up this old mast
+  chapter: 99
+  speaker: Pip
+  words: when they come to fish up this old mast, and find a doubloon lodged in it
+  outcome: unsettled
+  proof:
+    - chapter: 133
+      quote: I shall let it abide here till the White Whale is dead
+  note: Pip sets this at the resurrection, so it has not come due. Ahab wins the coin and leaves it on the mast, and the book never says that anyone took it down.
+  checked: false
+
+- id: have-to-die-now
+  title: He’ll have to die now
+  chapter: 110
+  speaker: The Long Island sailor
+  words: he’ll have to die now
+  heard:
+    by: Queequeg
+    chapter: 110
+    quote: he could not die yet, he averred
+  outcome: broken
+  proof:
+    - chapter: 110
+      quote: now that his coffin was proved a good fit, Queequeg suddenly rallied
+  joined: stated
+  note: The coffin is measured for a man who then declines to use it. That leaves it free for Ishmael.
+  checked: false
+
+- id: nothing-but-a-whale
+  title: Nothing but a whale
+  chapter: 110
+  speaker: Queequeg
+  words: "mere sickness could not kill him: nothing but a whale, or a gale, or some violent, ungovernable, unintelligent destroyer of that sort"
+  heard:
+    by: Ishmael
+    chapter: 110
+    quote: it was Queequeg’s conceit
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: the solid white buttress of his forehead smote the ship’s starboard bow
+    - chapter: 135
+      quote: the pagan harpooneers still maintained their sinking lookouts on the sea
+  joined: inferred
+  gap: Ishmael reports it as a fancy about willing oneself to live. It is also a list of what can kill him, and the first thing on it does.
+  note: The same shape as “Hemp only can kill thee”, seven chapters earlier and without a prophet. Ahab hears that he cannot die. Queequeg knows what he has left out.
+  checked: false
+
+- id: fin-bone
+  title: Like his own fin-bone
+  chapter: 113
+  speaker: Ahab
+  words: something that will stick in a whale like his own fin-bone
+  heard:
+    by: Perth, the blacksmith
+    chapter: 113
+    quote: yet I fear something, Captain Ahab
+  outcome: kept
+  proof:
+    - chapter: 134
+      quote: this hand did dart it!—’tis in the fish!
+  joined: inferred
+  note: He asks for an iron that will stick, and it sticks. He does not ask for one that will kill. He learns that it is gone in the same breath as he learns that Fedallah was caught in his line.
+  checked: false
+
+- id: dying-whale
+  title: It heads some other way
+  chapter: 116
+  speaker: The dying whale, as Ahab reads it
+  words: no sooner dead, than death whirls round the corpse, and it heads some other way
+  heard:
+    by: Ahab
+    chapter: 116
+    quote: without a lesson to me
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: I turn my body from the sun.
+  joined: inferred
+  note: Whales die facing the sun, he sees, and death turns them away. In his last speech he does the turning himself, while he is still alive.
+  checked: false
+
+- id: neither-hearse-nor-coffin
+  title: Neither hearse nor coffin
+  chapter: 117
+  speaker: Fedallah
+  words: neither hearse nor coffin can be thine
+  heard:
+    by: Ahab
+    chapter: 135
+    quote: ye but strike a thing without a lid; and no coffin and no hearse can be mine
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: Sink all coffins and all hearses to one common pool! and since neither can be mine, let me then tow to pieces
+  joined: stated
+  gap: He laughs that he has no coffin, so he cannot be nailed down. It means that he will have no burial.
+  note: Both hearings are his own, a few pages apart. The second time he has understood.
+  checked: false
+
+- id: two-hearses
+  title: Two hearses on the sea
+  chapter: 117
+  speaker: Fedallah
+  words: two hearses must verily be seen by thee on the sea; the first not made by mortal hands; and the visible wood of the last one must be grown in America.
+  heard:
+    by: Ahab
+    chapter: 117
+    quote: Such a sight we shall not soon see.
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: this, this then is the hearse that thou didst promise
+    - chapter: 135
+      quote: “its wood could only be American!”
+  joined: stated
+  gap: He pictures a plumed carriage floating on the waves, which is impossible. The first hearse is the whale, with Fedallah’s body lashed to it. The second is his own ship.
+  note: After the first he goes on. He holds Fedallah to “the last letter of thy word” and asks where the second is.
+  checked: false
+
+- id: thy-pilot
+  title: Before thee, thy pilot
+  chapter: 117
+  speaker: Fedallah
+  words: Though it come to the last, I shall still go before thee thy pilot.
+  heard:
+    by: Ahab
+    chapter: 117
+    quote: I have here two pledges that I shall yet slay Moby Dick and survive it.
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: the half torn body of the Parsee was seen
+    - chapter: 135
+      quote: Aye, and thou goest before
+  joined: stated
+  gap: He counts it as a pledge that he will live. It is a promise about who dies first.
+  note: That morning Ahab had decided this one had failed. “Ahab, there thy shot fell short.” He is wrong within hours.
+  checked: false
+
+- id: hemp-only
+  title: Hemp only
+  chapter: 117
+  speaker: Fedallah
+  words: “Hemp only can kill thee.”
+  heard:
+    by: Ahab
+    chapter: 117
+    quote: “The gallows, ye mean.—I am immortal then, on land and on sea,”
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: the flying turn caught him round the neck, and voicelessly as Turkish mutes bowstring their victim, he was shot out of the boat
+  joined: inferred
+  gap: He hears a gallows, so he hears that he is safe at sea. The rope is his own whale-line.
+  note: Nobody says “hemp” when it happens, and there is a catch. Chapter 60 says that Manilla rope had “almost entirely superseded hemp” for American whale-lines. But in chapter 61 the Pequod’s running line gives off “a hempen blue smoke”.
+  checked: false
+
+- id: spermaceti-candles
+  title: Three spermaceti candles
+  chapter: 119
+  speaker: Stubb, reading the corpusants
+  words: our three masts will yet be as three spermaceti candles—that’s the good promise we saw
+  outcome: broken
+  proof:
+    - chapter: 135
+      quote: only the uppermost masts out of water
+  joined: inferred
+  note: He takes the fire on the masts for a sign of a full hold. He had begged the same flames for mercy only moments earlier.
+  checked: false
+
+- id: ill-voyage
+  title: Ill begun, ill continued
+  chapter: 119
+  speaker: Starbuck, reading the burning harpoon
+  words: ’tis an ill voyage! ill begun, ill continued
+  heard:
+    by: Ahab
+    chapter: 119
+    quote: thus I blow out the last fear!
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: Oh, Ahab, Ahab, lo, thy work.
+  joined: inferred
+  note: Ahab can put out the flame. Starbuck lives just long enough to finish the sentence.
+  checked: false
+
+- id: drowned-voices
+  title: Newly drowned men
+  chapter: 126
+  speaker: The old Manxman
+  words: the voices of newly drowned men in the sea
+  heard:
+    by: Ahab
+    chapter: 126
+    quote: He hollowly laughed, and thus explained the wonder.
+  outcome: unsettled
+  proof:
+    - chapter: 128
+      quote: “I heard; all of ye heard their spirits.”
+  note: Ahab says seals. The Manxman says the Rachel’s lost boat. But the cries came before dawn, and that boat was lowered late in an afternoon. If the chapters run day by day, he heard the men before they drowned.
+  checked: false
+
+- id: thirty-lively-fellows
+  title: Thirty fellows for one coffin
+  chapter: 126
+  speaker: The carpenter
+  words: there’ll be thirty lively fellows all fighting for one coffin, a sight not seen very often beneath the sun!
+  outcome: broken
+  proof:
+    - chapter: epilogue
+      quote: the coffin life-buoy shot lengthwise from the sea, fell over, and floated by my side
+  joined: inferred
+  note: He is right that the hull will go down and right that the coffin will float. He plans thirty life-lines for it. One man comes, and nobody fights him for it.
+  checked: false
+
+- id: immortality-preserver
+  title: An immortality-preserver
+  chapter: 127
+  speaker: Ahab
+  words: Can it be that in some spiritual sense the coffin is, after all, but an immortality-preserver!
+  heard:
+    by: Ahab
+    chapter: 127
+    quote: I’ll think of that. But no.
+  outcome: kept
+  proof:
+    - chapter: epilogue
+      quote: Buoyed up by that coffin, for almost one whole day and night, I floated on a soft and dirgelike main.
+  joined: inferred
+  gap: He tries it as a thought about the soul, and drops it. The coffin preserves a body, and with it the only account of Ahab.
+  note: Fedallah had told him that no coffin could be his. This one is not.
+  checked: false
+
+- id: the-hat
+  title: Ahab’s hat
+  chapter: 130
+  speaker: A sea-hawk
+  words: only by the replacing of the cap was that omen accounted good
+  heard:
+    by: Ahab
+    chapter: 130
+    quote: Ahab seemed not to mark this wild bird
+  outcome: kept
+  proof:
+    - chapter: 130
+      quote: Ahab’s hat was never restored
+    - chapter: 135
+      quote: and his whole captive form folded in the flag of Ahab, went down with his ship
+  joined: inferred
+  note: An eagle gave Tarquin back his cap, and he became king. A hawk keeps Ahab’s hat. Five chapters later a hawk comes for his flag, and this time it is caught.
+  checked: false
+
+- id: i-hold-his-death
+  title: In this hand I hold his death
+  chapter: 131
+  speaker: Ahab
+  words: here in this hand I hold his death!
+  heard:
+    by: The captain of the Delight
+    chapter: 131
+    quote: “Then God keep thee, old man
+  outcome: broken
+  proof:
+    - chapter: 134
+      quote: this hand did dart it!—’tis in the fish!
+    - chapter: 135
+      quote: maddened by yesterday’s fresh irons that corroded in him
+  joined: inferred
+  note: The captain had said that the harpoon to kill Moby Dick was not yet forged. Ahab’s goes in, and makes the whale angrier.
+  checked: false
+
+- id: that-hazard
+  title: That hazard shall not be thine
+  chapter: 132
+  speaker: Ahab, to Starbuck
+  words: That hazard shall not be thine.
+  heard:
+    by: Starbuck
+    chapter: 132
+    quote: “Oh, my Captain! my Captain! noble soul! grand old heart, after all!
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: Oh, his unappeasable brow drives on towards one, whose duty tells him he cannot depart.
+  joined: inferred
+  gap: Starbuck hears that he will be spared. He is spared the boats, exactly as promised, and dies on the ship.
+  note: Ahab keeps the mate aboard so that he will see his wife and child again. The one survivor is a man who was thrown out of Ahab’s boat.
+  checked: false
+
+- id: dance-him-again
+  title: To dance him again
+  chapter: 132
+  speaker: Ahab’s wife, as he imagines her
+  words: how I am abroad upon the deep, but will yet come back to dance him again
+  heard:
+    by: Starbuck
+    chapter: 132
+    quote: Come, my Captain, study out the course, and let us away!
+  outcome: broken
+  proof:
+    - chapter: 135
+      quote: he was shot out of the boat, ere the crew knew he was gone
+  joined: inferred
+  note: The gentlest forecast in the book, and he makes it on his son’s behalf. He turns from it in the next moment.
+  checked: false
+
+- id: an-ill-one
+  title: An omen, and an ill one
+  chapter: 133
+  speaker: Starbuck, reading the wrecked boat
+  words: ’tis a solemn sight; an omen, and an ill one.
+  heard:
+    by: Ahab
+    chapter: 133
+    quote: If the gods think to speak outright to man, they will honorably speak outright
+  outcome: kept
+  proof:
+    - chapter: 134
+      quote: sent it, turning over and over, into the air
+    - chapter: 134
+      quote: how valiantly I seek to drive out of others’ hearts what’s clinched so fast in mine!
+  joined: inferred
+  note: He tells Starbuck that omens are nonsense. The next night he admits that he believed this one.
+  checked: false
+
+- id: hear-me-crack
+  title: Ye’ll hear me crack
+  chapter: 134
+  speaker: Ahab
+  words: But ere I break, ye’ll hear me crack
+  outcome: broken
+  proof:
+    - chapter: 135
+      quote: voicelessly as Turkish mutes bowstring their victim, he was shot out of the boat, ere the crew knew he was gone
+  joined: inferred
+  note: They hear nothing. The only one who hears a crack is Ahab, a little earlier, and he talks himself out of it. “Some sinew cracks!—’tis whole again.”
+  checked: false
+
+- id: spout-his-last
+  title: Only to spout his last
+  chapter: 134
+  speaker: Ahab
+  words: he’ll rise once more,—but only to spout his last!
+  heard:
+    by: Stubb
+    chapter: 134
+    quote: “As fearless fire,”
+  outcome: unsettled
+  proof:
+    - chapter: 135
+      quote: the stricken whale flew forward
+  note: The whale rises on the third day, as he says. The book’s last sight of Moby Dick is this one. It never says whether he lives.
+  checked: false
+
+- id: talk-to-night
+  title: We’ll talk to-night
+  chapter: 135
+  speaker: Ahab, to the mast-head
+  words: We’ll talk to-morrow, nay, to-night, when the white whale lies down there, tied by head and tail.
+  outcome: broken
+  proof:
+    - chapter: 135
+      quote: only the uppermost masts out of water
+  joined: inferred
+  note: He has just praised the mast for outlasting men. It outlasts him by a few minutes.
+  checked: false
+
+- id: pip-sharks
+  title: The voice from the cabin window
+  chapter: 135
+  speaker: Pip
+  words: “The sharks! the sharks!”
+  heard:
+    by: Ahab
+    chapter: 135
+    quote: But Ahab heard nothing; for his own voice was high-lifted then
+  outcome: kept
+  proof:
+    - chapter: 135
+      quote: Yet the voice spake true
+  joined: stated
+  note: The last warning of the book, and the only one that Ishmael certifies outright. It is not misheard or mocked. It is simply not heard.
+  checked: false
+
+- id: third-day
+  title: The third the evening
+  chapter: 135
+  speaker: Starbuck
+  words: be sure the first is the morning, the second the noon, and the third the evening and the end of that thing
+  outcome: kept
+  proof:
+    - chapter: epilogue
+      quote: The drama’s done.
+  joined: inferred
+  note: He adds “be that end what it may”. He is careful not to say whose.
+  checked: false
