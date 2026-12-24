@@ -115,7 +115,7 @@ button, select { font: inherit; color: inherit; border-radius: 0; }
 .unchecked { font-style: italic; color: var(--quiet); }
 .ledger h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
 .first { margin-top: 2.4rem; }
-.prize { display: flex; align-items: center; gap: 0.7rem; margin-block: -0.7rem -0.5rem; }
+.prize { display: flex; align-items: center; gap: 0.7rem; margin-block: -0.7rem 0.35rem; }
 .prize img { width: 3.2rem; height: 3.2rem; }
 .first ul { display: flex; flex-wrap: wrap; column-gap: 2rem; }
 .first a { display: flex; align-items: center; min-height: 44px; }
