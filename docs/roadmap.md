@@ -51,7 +51,6 @@ The targets are guesses made before a full count.
 
 ## How it is built
 
-- **By agents, unattended.** BMAD's `bmad-build-auto` plans, builds, reviews and commits one story at a time. It stops if a story is blocked or the stop rule above applies.
-- **You check once, at the end.** The entries are drafted by the builder. They stay marked as unchecked until you have read them.
-- **Nothing is pushed or published** without your say.
+- **One story at a time.** Work stops if a story is blocked or the stop rule above applies.
+- **Every entry is read against the book.** It stays marked as unchecked until then.
 - **JavaScript and React**, with the entries in a YAML file, like the *Benito Cereno* reader.

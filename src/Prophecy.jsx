@@ -79,7 +79,7 @@ export function Prophecy({ entry, open, onAsk, onFollow }) {
       <div className="upper">
         <div className="column">
           <h1 tabIndex={-1}>{entry.title}</h1>
-          {!entry.checked && <p className="unchecked">Drafted by an AI agent. Nobody has checked it against the book yet.</p>}
+          {!entry.checked && <p className="unchecked">Not yet checked against the book.</p>}
           <section className="words" aria-labelledby="said">
             <h2 id="said">As it was said</h2>
             <p className="who">{entry.speaker}</p>

@@ -236,22 +236,22 @@ test('entries are called unchecked for as long as the data says so', () => {
   for (const entry of entries) entry.checked = false
   open('#/').unmount()
   render(<App />)
-  expect(text()).toContain('All 42 entries were drafted by an AI agent, and no person has checked them yet.')
+  expect(text()).toContain('None of the 42 entries has been checked against the book yet.')
   cleanup()
   entryOf('hemp-only').checked = true
   render(<App />)
-  expect(text()).toContain('41 of the 42 entries were drafted')
+  expect(text()).toContain('Entries not yet checked against the book: 41 of 42.')
   cleanup()
   open('#/hemp-only').unmount()
   const { unmount } = render(<App />)
-  expect(text()).not.toContain('Nobody has checked it')
+  expect(text()).not.toContain('Not yet checked')
   unmount()
   open('#/never-capsize')
-  expect(text()).toContain('Drafted by an AI agent. Nobody has checked it against the book yet.')
+  expect(text()).toContain('Not yet checked against the book.')
   cleanup()
   for (const entry of entries) entry.checked = true
   open('#/')
-  expect(text()).not.toContain('AI agent')
+  expect(text()).not.toMatch(/checked against the book/)
 })
 
 // REQ-09

@@ -13,8 +13,8 @@ const searchable = new Map(entries.map((e) => [e.id, plain(`${e.title} ${e.words
 function unchecked() {
   const count = entries.filter((entry) => !entry.checked).length
   if (!count) return null
-  if (count === entries.length) return `All ${count} entries were drafted by an AI agent, and no person has checked them yet.`
-  return `${count} of the ${entries.length} entries were drafted by an AI agent, and no person has checked them yet.`
+  if (count === entries.length) return `None of the ${count} entries has been checked against the book yet.`
+  return `Entries not yet checked against the book: ${count} of ${entries.length}.`
 }
 
 export function Ledger({ opened, filter, onFilter }) {
