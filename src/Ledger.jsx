@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { entries, entryOf, OUTCOMES, speakerOf, speakers } from './book.js'
+import doubloon from './plates/doubloon.webp?inline'
 import { Pequod } from './Pequod.jsx'
 import { address } from './route.js'
 import { Quote } from './Runs.jsx'
@@ -44,7 +45,10 @@ export function Ledger({ opened, filter, onFilter }) {
       <Pequod opened={opened.length} of={entries.length} />
 
       <section className="first" aria-labelledby="first">
-        <h2 id="first">Four to start with</h2>
+        <div className="prize">
+          <h2 id="first">Four to start with</h2>
+          <img src={doubloon} alt="The gold doubloon that Ahab nailed to the mast" />
+        </div>
         <ul>
           {FIRST.map(({ id, title }) => (
             <li key={id}>

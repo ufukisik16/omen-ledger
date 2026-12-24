@@ -30,7 +30,7 @@ open dist/index.html
 
 The build runs the check first and stops if it fails. It writes one file, `dist/index.html`, which holds the book, the fonts and the picture. It opens without a server and requests nothing. It keeps two things in the browser's own storage: that you have seen the warning, and which entries you have opened.
 
-`npm run dev` serves the page while you work on it. The engravings are drawn by `uv run art/engrave.py` and `uv run art/ship.py`, which write to `src/plates/`.
+`npm run dev` serves the page while you work on it. The engravings are drawn by `uv run` on `art/engrave.py`, `art/ship.py` and `art/doubloon.py`, which write to `src/plates/`.
 
 All 42 entries have been read against the book. If you add one, leave its `checked` field `false` until you have done the same; the page marks it as unchecked until then.
 
