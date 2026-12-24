@@ -1,3 +1,5 @@
+import react from '@vitejs/plugin-react'
+import { viteSingleFile } from 'vite-plugin-singlefile'
 import { defineConfig } from 'vitest/config'
 import { parse } from 'yaml'
 
@@ -8,4 +10,4 @@ const yaml = {
   },
 }
 
-export default defineConfig({ plugins: [yaml] })
+export default defineConfig({ plugins: [yaml, react(), viteSingleFile()] })

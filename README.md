@@ -1,8 +1,8 @@
 # Hemp Only
 
-Every prophecy and omen in Herman Melville's *Moby-Dick*, held to the last letter of its word.
+Prophecies and omens in Herman Melville's *Moby-Dick*, held to the last letter of their word.
 
-**Status:** the text, the entries and the check are done. The page is not built yet. **The 42 entries were drafted by an AI agent and are unchecked:** each stays marked `checked: false` until a person has read it against the book.
+**Status:** the text, the entries, the check and the page are done. **The 42 entries were drafted by an AI agent and are unchecked:** each stays marked `checked: false` until a person has read it against the book.
 
 Fedallah tells Ahab that "Hemp only can kill thee." Ahab laughs: he hears a gallows, so he hears that he is safe. The words are kept exactly, and they kill him.
 
@@ -13,6 +13,24 @@ This project treats each prophecy as a contract. It sets three things side by si
 3. **How they were kept** (chapter 135: "the flying turn caught him round the neck").
 
 Some are never settled, and the page says so. The old Manxman says that whoever lays Ahab out will find a birthmark from crown to sole (chapter 28). Nobody ever lays Ahab out.
+
+The ledger is a selection, not every omen in the book.
+
+## The page
+
+The page gives away the ending, and says so before it shows anything else. After that you choose a prophecy, read how it was said and how it was heard, and ask to see what came of it. Every quotation links to its whole chapter.
+
+```sh
+npm install
+npm run build
+open dist/index.html
+```
+
+The build runs the check first and stops if it fails. It writes one file, `dist/index.html`, which holds the book, the fonts and the picture. It opens without a server and requests nothing. It keeps two things in the browser's own storage: that you have seen the warning, and which entries you have opened.
+
+`npm run dev` serves the page while you work on it. The engraving is drawn by `uv run art/engrave.py`, which writes `src/plates/line.webp`.
+
+The page says that an entry is unchecked for as long as its `checked` field is `false`. Change the field to `true` once you have read the entry against the book, and the notice goes.
 
 See the [roadmap](docs/roadmap.md) for what comes first, what already exists, and when to stop.
 

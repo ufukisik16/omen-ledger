@@ -1,0 +1,215 @@
+@font-face {
+  font-family: 'Old Standard';
+  src: url('@fontsource/old-standard-tt/files/old-standard-tt-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Old Standard';
+  font-style: italic;
+  src: url('@fontsource/old-standard-tt/files/old-standard-tt-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Old Standard';
+  font-weight: 700;
+  src: url('@fontsource/old-standard-tt/files/old-standard-tt-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Abril Fatface';
+  src: url('@fontsource/abril-fatface/files/abril-fatface-latin-400-normal.woff2') format('woff2');
+}
+
+:root {
+  --paper: #dfe8eb;
+  --laid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='4'%3E%3Cpath d='M0 .5H104M.5 0V4' stroke='%23c3d2d8' stroke-opacity='.55'/%3E%3C/svg%3E");
+  --ink: #2a1f18;
+  --quiet: #55473c;
+  --line: #a9bcc4;
+  --red: #a62a22;
+  --desk: #2f3d44;
+  color-scheme: light;
+  font-size: 112.5%;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html[data-view='entry'] { background: var(--desk); }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 1.1rem/1.5 'Old Standard', Georgia, serif;
+  overflow-wrap: break-word;
+}
+main { min-height: 100svh; }
+.title, .ledger, .book, .upper, .lower { background: var(--paper) var(--laid); }
+h1, h2, h3, p, ul, ol, blockquote { margin: 0; padding: 0; font-weight: 400; }
+h1, h2, h3 { text-wrap: balance; }
+ul, ol { list-style: none; }
+p, blockquote { text-wrap: pretty; }
+a { color: inherit; text-decoration: underline 1px; text-underline-offset: 0.22em; }
+a:hover, .plain:hover { text-decoration-thickness: 2px; }
+button, select { font: inherit; color: inherit; border-radius: 0; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[tabindex='-1']:focus { outline: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.act { min-height: 3rem; padding: 0.5rem 1.5rem 0.6rem; border: 0; background: var(--ink); color: var(--paper); font-size: 1.15rem; cursor: pointer; }
+.act:focus-visible { outline-color: var(--ink); }
+.act:hover { text-decoration: underline 1px; text-underline-offset: 0.25em; }
+.plain { min-height: 44px; padding: 0; border: 0; background: none; text-align: left; text-decoration: underline 1px; text-underline-offset: 0.22em; cursor: pointer; }
+
+/* The title page */
+.title { padding-bottom: 2.5rem; text-align: center; }
+.plate {
+  width: min(100%, 115svh);
+  aspect-ratio: 2.2;
+  margin-inline: auto;
+  background: var(--ink);
+  -webkit-mask: var(--plate) 50% 35% / cover no-repeat;
+  mask: var(--plate) 50% 35% / cover no-repeat;
+}
+.title h1 {
+  margin: 1.1rem 0 0 0.06em;
+  font: 400 clamp(2.5rem, 11vw, 4.6rem) / 1.05 'Abril Fatface', Georgia, serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.title p { width: min(34rem, 100% - 2.5rem); margin-inline: auto; }
+.title em { white-space: nowrap; }
+.what { margin-top: 0.5rem; font-size: 1.25rem; line-height: 1.35; text-wrap: balance; }
+.warning { width: min(34rem, 100% - 2.5rem); margin: 1rem auto 1.2rem; padding-top: 0.9rem; border-top: 1px solid var(--red); }
+.warning p { width: auto; }
+
+/* The ledger, ruled like an account book */
+.ledger { padding: 2.2rem max(1.25rem, (100% - 66rem) / 2) 5rem; }
+.ledger h1 { font: 400 2.6rem/1.1 'Abril Fatface', Georgia, serif; }
+.ledger header p { max-width: 38rem; margin-top: 0.4rem; }
+.unchecked { font-style: italic; color: var(--quiet); }
+.ledger h2 { font-size: 1.5rem; line-height: 1.25; }
+.first { margin-top: 1.8rem; }
+.first ul { display: flex; flex-wrap: wrap; column-gap: 2rem; }
+.first a { display: flex; align-items: center; min-height: 44px; }
+.ledger section + section { margin-top: 1.8rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; margin-top: 0.6rem; }
+.filters > div { min-width: 0; }
+.filters label { display: block; }
+.filters select { width: 16rem; max-width: 100%; min-height: 44px; padding: 0.2rem 0.4rem; border: 1px solid var(--ink); background: var(--paper); }
+.filters p { margin-top: 0.2rem; font-size: 1rem; font-style: italic; color: var(--quiet); }
+.count { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; min-height: 44px; margin-top: 0.8rem; }
+
+.row { position: relative; display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) 13rem 7rem; border-bottom: 1px solid var(--line); }
+.row > * { padding: 0.75rem 1rem 0.85rem; }
+.row > .chapter { padding-left: 0; text-align: right; }
+.row > .said { border-left: 3px double var(--red); }
+.row > .speaker, .row > .outcome { border-left: 1px solid var(--red); }
+.row > .outcome { padding-right: 0; }
+.columns { border-bottom: 1px solid var(--ink); font-style: italic; line-height: 1.2; }
+.columns > * { padding-block: 0.4rem; }
+.speaker { line-height: 1.35; }
+li .outcome { font: 400 1.05rem/1.6 'Abril Fatface', Georgia, serif; }
+.row h3 { font-size: 1.3rem; line-height: 1.3; }
+.row h3 a::after { content: ''; position: absolute; inset: 0; } /* the whole line is the link */
+.row h3 a:focus-visible { outline: 0; }
+.row h3 a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -3px; }
+.said p { margin-top: 0.15rem; }
+
+/* A prophecy: one sheet, written twice and cut apart */
+.prophecy { display: flex; flex-direction: column; overflow: clip; background: var(--desk); }
+.column { width: min(36rem, 100% - 2.5rem); margin-inline: auto; }
+.upper {
+  padding: 1rem 0 calc(var(--cut-high) + 2rem);
+  -webkit-mask: var(--cut-above) 50% 100% / var(--cut-wide) var(--cut-high) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--cut-high) + 0.5px) no-repeat;
+  mask: var(--cut-above) 50% 100% / var(--cut-wide) var(--cut-high) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--cut-high) + 0.5px) no-repeat;
+}
+.lower {
+  position: relative;
+  margin-top: calc(-1 * var(--cut-high));
+  padding: calc(var(--cut-high) + 1.4rem) 0 2.6rem;
+  -webkit-mask: var(--cut-below) 50% 0 / var(--cut-wide) var(--cut-high) repeat-x, linear-gradient(#000 0 0) 0 100% / 100% calc(100% - var(--cut-high) + 0.5px) no-repeat;
+  mask: var(--cut-below) 50% 0 / var(--cut-wide) var(--cut-high) repeat-x, linear-gradient(#000 0 0) 0 100% / 100% calc(100% - var(--cut-high) + 0.5px) no-repeat;
+}
+.prophecy[data-outcome='unsettled'] .lower { margin-top: 0; } /* the halves stop short of each other */
+.upper { position: relative; }
+.upper::after, .lower::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: var(--cut-high);
+  background: var(--cut-line) 50% 0 / var(--cut-wide) var(--cut-high) repeat-x;
+}
+.upper::after { bottom: 0; }
+.lower::before { top: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .rising { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+@keyframes rise { from { transform: translateY(60svh); } }
+
+.upper nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.upper h1 { margin-top: 0.8rem; font-size: clamp(2rem, 7vw, 2.9rem); line-height: 1.12; }
+.upper .unchecked { margin-top: 0.4rem; }
+.upper section { margin-top: 1.5rem; padding-top: 0.9rem; border-top: 1px solid var(--red); }
+.upper h2, .lower h3 { font-size: 1.1rem; font-style: italic; color: var(--quiet); }
+.who { font-size: 1.1rem; }
+blockquote { margin-top: 0.4rem; font-size: 1.3rem; line-height: 1.4; }
+.words blockquote { font-size: clamp(1.45rem, 5vw, 1.8rem); line-height: 1.3; }
+.follow { display: inline-flex; align-items: center; min-height: 44px; }
+.verdict { font: 400 clamp(2.6rem, 11vw, 3.8rem) / 1.1 'Abril Fatface', Georgia, serif; }
+.verdict + * { margin-top: 0.5rem; }
+.settles { font-size: 1.3rem; }
+.lower h3 { margin-top: 1rem; }
+.joined { margin-top: 1rem; font-style: italic; }
+.note { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--red); }
+.ask, .along { color: var(--paper); }
+.ask { padding: 1.4rem 1.25rem 1rem; text-align: center; }
+.ask .act { background: var(--paper); color: var(--ink); }
+.ask .act:focus-visible { outline-color: var(--paper); }
+.along { display: flex; justify-content: space-between; gap: 1.5rem; width: min(36rem, 100% - 2.5rem); margin: auto auto 0; padding: 1.4rem 0 1.6rem; }
+.along a { min-height: 44px; line-height: 1.3; }
+.along a:last-child { margin-left: auto; }
+.along a[rel='next'] { text-align: right; }
+.along span { display: block; font-style: italic; }
+
+/* A chapter */
+.bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.2rem;
+  padding: 0 max(1.25rem, (100% - 36rem) / 2);
+  background: var(--paper);
+  border-bottom: 1px solid var(--red);
+}
+.book article { width: min(36rem, 100% - 2.5rem); margin-inline: auto; padding: 2.4rem 0 5rem; }
+.book h1 { margin-bottom: 1.4rem; font-size: clamp(1.8rem, 6vw, 2.4rem); line-height: 1.15; }
+.book h1 span { display: block; font-size: 1.1rem; font-style: italic; }
+.book article p { hyphens: auto; -webkit-hyphens: auto; }
+.book article p + p { text-indent: 1.5em; }
+mark {
+  color: inherit;
+  background: #bcd0d9;
+  text-decoration: underline 2px var(--red);
+  text-underline-offset: 0.24em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  scroll-margin: 4.5rem 0 1rem;
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .plate { width: auto; height: 44svh; aspect-ratio: auto; -webkit-mask-position: 22% 50%; mask-position: 22% 50%; }
+}
+@media (max-width: 760px) {
+  :root { font-size: 106.25%; }
+  .title h1 { margin-top: 0.8rem; }
+  .ledger { padding-top: 1.4rem; }
+  .first ul { display: block; }
+  .filters > div, .filters select { width: 100%; }
+  /* The columns stack, and the chapter keeps its margin. */
+  .row { grid-template-columns: 2.9rem minmax(0, 1fr); }
+  .row > .chapter { grid-row: 1 / span 3; padding-right: 0.6rem; }
+  .row > .said, .row > .speaker, .row > .outcome { grid-column: 2; padding: 0 0 0.4rem 0.8rem; border-left: 3px double var(--red); }
+  .row > .said { padding-top: 0.7rem; }
+  .row > .speaker { font-style: italic; }
+  .row > :last-child { padding-bottom: 0.8rem; }
+  .row > .outcome:empty { padding-block: 0 0.4rem; }
+  .columns { display: none; }
+}
