@@ -267,4 +267,5 @@ def main():
     print(OUT.name, OUT.stat().st_size // 1024, "KB")
 
 
-main()
+if __name__ == "__main__":
+    main()

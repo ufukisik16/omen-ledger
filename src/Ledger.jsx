@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { entries, entryOf, OUTCOMES, speakerOf, speakers } from './book.js'
+import { Pequod } from './Pequod.jsx'
 import { address } from './route.js'
 import { Quote } from './Runs.jsx'
 
@@ -39,6 +40,8 @@ export function Ledger({ opened, filter, onFilter }) {
         <p>Choose an omen, read what was said and how it was taken, then see what came of it.</p>
         {warning && <p className="unchecked">{warning}</p>}
       </header>
+
+      <Pequod opened={opened.length} of={entries.length} />
 
       <section className="first" aria-labelledby="first">
         <h2 id="first">Four to start with</h2>

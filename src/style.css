@@ -93,9 +93,24 @@ button, select { font: inherit; color: inherit; border-radius: 0; }
 .warning { width: min(34rem, 100% - 2.5rem); margin: 1rem auto 1.2rem; padding-top: 0.9rem; border-top: 1px solid var(--red); }
 .warning p { width: auto; text-wrap: balance; }
 
+/* The Pequod, let down behind the sea as the omens are opened */
+.pequod { position: absolute; top: 1.6rem; right: var(--edge); width: var(--ship); aspect-ratio: 880 / 720; pointer-events: none; }
+.above { position: absolute; inset: 0 0 16%; overflow: hidden; } /* she is cut off just under the water */
+.pequod img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
+.pequod .ship { transform: translateY(calc(var(--now) * 72%)); }
+@media (prefers-reduced-motion: no-preference) {
+  .pequod .ship { animation: sink 2.2s 0.3s ease-in-out backwards; }
+  .pequod .coffin { animation: surface 1.8s 2.8s cubic-bezier(0.3, 1.5, 0.6, 1) backwards; }
+  .pequod:not(.seen) img { animation-play-state: paused; }
+}
+@keyframes sink { from { transform: translateY(calc(var(--was) * 72%)); } }
+
+@keyframes surface { from { transform: translateY(22%); } }
+
 /* The ledger, ruled like an account book */
-.ledger { padding: 2.2rem max(1.25rem, (100% - 66rem) / 2) 5rem; }
+.ledger { --edge: max(1.25rem, (100% - 66rem) / 2); --ship: 22rem; position: relative; padding: 2.2rem max(1.25rem, (100% - 66rem) / 2) 5rem; }
 .ledger h1 { font: 400 2.6rem/1.1 var(--title); }
+.ledger header, .first { padding-right: calc(var(--ship) + 1.5rem); }
 .ledger header p { max-width: 46rem; margin-top: 0.4rem; }
 .unchecked { font-style: italic; color: var(--quiet); }
 .ledger h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
@@ -217,6 +232,7 @@ mark {
 }
 
 @media (max-width: 1000px) {
+  .ledger { --ship: 15rem; }
   .row { grid-template-columns: 5.4rem minmax(0, 1fr) 10rem 7.6rem; }
 }
 @media (max-width: 760px) and (orientation: portrait) {
@@ -225,7 +241,11 @@ mark {
 @media (max-width: 760px) {
   :root { font-size: 106.25%; }
   .title h1 { margin-top: 0.8rem; }
-  .ledger { padding-top: 1.4rem; }
+  .ledger { --ship: 7.6rem; padding-top: 1.5rem; }
+  .pequod { top: 0.7rem; }
+  .ledger header, .first { padding-right: 0; }
+  .ledger h1 { padding-right: calc(var(--ship) + 0.4rem); font-size: 2.1rem; }
+  .ledger h1 + p { margin-top: 1rem; }
   .first ul { display: block; }
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; }
   .filters > :first-child { grid-column: 1 / -1; }
