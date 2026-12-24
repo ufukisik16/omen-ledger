@@ -1,5 +1,7 @@
 # The Omen Ledger
 
+[![The title page: an engraving of a whale-line rising from its tub in one open loop, above the words The Omen Ledger](docs/title-page.jpg)](https://ufukisik16.github.io/omen-ledger/)
+
 Prophecies and omens in Herman Melville's *Moby-Dick*, held to the last letter of their word.
 
 **[Read it here](https://ufukisik16.github.io/omen-ledger/)**, on a computer or a phone. It gives away the ending.
