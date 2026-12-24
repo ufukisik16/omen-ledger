@@ -4,48 +4,71 @@ import { cut } from './cut.js'
 import { address, LEDGER } from './route.js'
 import { Quote } from './Runs.jsx'
 
+/** One line of the sheet: what it is in the margin, and what it says past the rule. */
+function Part({ id, label, who, className = '', children }) {
+  return (
+    <section className={`part ${className}`} aria-labelledby={id}>
+      <div className="side">
+        <h2 id={id}>{label}</h2>
+        {who && <p className="who">{who}</p>}
+      </div>
+      <div className="body">{children}</div>
+    </section>
+  )
+}
+
 function Quotation({ entry, part, at, label, onFollow }) {
   return (
-    <>
+    <div className="quotation">
       <blockquote>
         <Quote at={at} />
       </blockquote>
       <a className="follow" id={`to-${part}`} href={address(entry.id, part)} aria-describedby={label} onClick={() => onFollow(part)}>
         Read it in {chapterName(at.chapter)}
       </a>
-    </>
+    </div>
   )
 }
 
 function Lower({ entry, onFollow, ref }) {
   const { proof = [], gap, joined, note, outcome } = entry
   const unsettled = outcome === 'unsettled'
+  const proofs = proof.map((at, i) => (
+    <Quotation key={i} entry={entry} part={`proof-${i + 1}`} at={at} label="outcome" onFollow={onFollow} />
+  ))
   return (
-    <section className="lower" ref={ref} aria-labelledby="outcome">
+    <div className="lower" ref={ref}>
       <div className="column">
-        <h2 id="outcome" className="verdict" tabIndex={-1}>
-          {OUTCOMES[outcome]}
-        </h2>
-        {unsettled && <p className="settles">The book never settles this one.</p>}
-        {unsettled && proof.length > 0 && <h3>What the book does show</h3>}
-        {unsettled && !proof.length && <p>There is no passage to show.</p>}
-        {proof.map((at, i) => (
-          <Quotation key={i} entry={entry} part={`proof-${i + 1}`} at={at} label="outcome" onFollow={onFollow} />
-        ))}
+        <section className="part came" aria-labelledby="outcome">
+          <p className="side">What came of it</p>
+          <div className="body">
+            <h2 id="outcome" className="verdict" tabIndex={-1}>
+              {OUTCOMES[outcome]}
+            </h2>
+            {unsettled && <p>The book never settles this one.{!proof.length && ' There is no passage to show.'}</p>}
+            {!unsettled && proofs}
+          </div>
+        </section>
+        {unsettled && proof.length > 0 && (
+          <Part id="shows" label="What the book does show">
+            {proofs}
+          </Part>
+        )}
         {gap && (
-          <>
-            <h3>How it differs from what was heard</h3>
+          <Part id="differs" label="The difference" className="ours">
             <p>{gap}</p>
-          </>
+          </Part>
         )}
-        {joined && (
-          <p className="joined">
-            {joined === 'stated' ? 'The book itself makes this connection.' : 'The book never makes this connection outright. It is our reading.'}
-          </p>
-        )}
-        <p className="note">{note}</p>
+        <Part id="note" label="Our note" className="ours">
+          <p>{note}</p>
+          {joined && (
+            <p className="joined">
+              {joined === 'stated' ? 'The book itself makes this connection.' : 'The book never makes this connection outright. It is our reading.'}
+            </p>
+          )}
+        </Part>
       </div>
-    </section>
+    </div>
   )
 }
 
@@ -80,22 +103,16 @@ export function Prophecy({ entry, open, onAsk, onFollow }) {
         <div className="column">
           <h1 tabIndex={-1}>{entry.title}</h1>
           {!entry.checked && <p className="unchecked">Not yet checked against the book.</p>}
-          <section className="words" aria-labelledby="said">
-            <h2 id="said">As it was said</h2>
-            <p className="who">{entry.speaker}</p>
+          <Part id="said" label="As it was said" who={entry.speaker} className="words">
             <Quotation entry={entry} part="words" at={entry.words} label="said" onFollow={onFollow} />
-          </section>
-          <section aria-labelledby="heard">
-            <h2 id="heard">As it was heard</h2>
+          </Part>
+          <Part id="heard" label="As it was heard" who={entry.heard?.by}>
             {entry.heard ? (
-              <>
-                <p className="who">{entry.heard.by}</p>
-                <Quotation entry={entry} part="heard" at={entry.heard} label="heard" onFollow={onFollow} />
-              </>
+              <Quotation entry={entry} part="heard" at={entry.heard} label="heard" onFollow={onFollow} />
             ) : (
               <p>The book doesn’t say how anyone took this.</p>
             )}
-          </section>
+          </Part>
         </div>
       </div>
 

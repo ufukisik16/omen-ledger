@@ -111,7 +111,7 @@ test.each(entries.map((entry) => [entry.id, entry]))('%s: the words and the hear
   expect(lower.querySelector('h2').textContent.toLowerCase()).toBe(entry.outcome)
   expect([...lower.querySelectorAll('blockquote')].map((q) => q.textContent)).toEqual((entry.proof ?? []).map(({ quote }) => quote))
   expect(lower.textContent).toContain(entry.note)
-  expect(lower.textContent.includes('How it differs from what was heard')).toBe(Boolean(entry.gap))
+  expect(lower.textContent.includes('The difference')).toBe(Boolean(entry.gap))
   if (entry.gap) expect(lower.textContent).toContain(entry.gap)
   expect(lower.textContent.includes('The book itself makes this connection.')).toBe(entry.joined === 'stated')
   expect(lower.textContent.includes('It is our reading.')).toBe(entry.joined === 'inferred')

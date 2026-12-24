@@ -1,18 +1,4 @@
 @font-face {
-  font-family: 'Old Standard';
-  src: url('@fontsource/old-standard-tt/files/old-standard-tt-latin-400-normal.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Old Standard';
-  font-style: italic;
-  src: url('@fontsource/old-standard-tt/files/old-standard-tt-latin-400-italic.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Old Standard';
-  font-weight: 700;
-  src: url('@fontsource/old-standard-tt/files/old-standard-tt-latin-700-normal.woff2') format('woff2');
-}
-@font-face {
   font-family: 'Literata';
   src: url('@fontsource/literata/files/literata-latin-400-normal.woff2') format('woff2');
 }
@@ -22,16 +8,32 @@
   src: url('@fontsource/literata/files/literata-latin-400-italic.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Literata';
+  font-family: 'Libre Franklin';
+  src: url('@fontsource/libre-franklin/files/libre-franklin-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libre Franklin';
+  font-style: italic;
+  src: url('@fontsource/libre-franklin/files/libre-franklin-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libre Franklin';
   font-weight: 700;
-  src: url('@fontsource/literata/files/literata-latin-700-normal.woff2') format('woff2');
+  src: url('@fontsource/libre-franklin/files/libre-franklin-latin-700-normal.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Abril Fatface';
   src: url('@fontsource/abril-fatface/files/abril-fatface-latin-400-normal.woff2') format('woff2');
 }
 
+/* Each face has one job, so that a reader can tell at sight whose words these are:
+     --book   Melville's words, and nothing else
+     --ours   everything this page says: labels, names, notes, buttons
+     --title  titles and outcomes */
 :root {
+  --book: 'Literata', Georgia, serif;
+  --ours: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+  --title: 'Abril Fatface', Georgia, serif;
   --paper: #e9f0f2;
   --laid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='4'%3E%3Cpath d='M0 .5H104M.5 0V4' stroke='%23c3d2d8' stroke-opacity='.28'/%3E%3C/svg%3E");
   --ink: #2a1f18;
@@ -48,13 +50,13 @@ html[data-view='entry'] { background: var(--desk); }
 body {
   margin: 0;
   color: var(--ink);
-  font: 400 1.05rem/1.6 'Literata', Georgia, serif;
+  font: 400 1rem/1.55 var(--ours);
   overflow-wrap: break-word;
 }
 main { min-height: 100svh; }
 .title, .ledger, .book, .upper, .lower { background: var(--paper) var(--laid); }
 h1, h2, h3, p, ul, ol, blockquote { margin: 0; padding: 0; font-weight: 400; }
-h1, h2 { font-family: 'Old Standard', Georgia, serif; }
+blockquote, .said p, .book article { font-family: var(--book); }
 h1, h2, h3 { text-wrap: balance; }
 ul, ol { list-style: none; }
 p, blockquote { text-wrap: pretty; }
@@ -81,7 +83,7 @@ button, select { font: inherit; color: inherit; border-radius: 0; }
 }
 .title h1 {
   margin: 1.1rem 0 0 0.04em;
-  font: 400 clamp(2.3rem, 7.4vw, 4.3rem) / 1.05 'Abril Fatface', Georgia, serif;
+  font: 400 clamp(2.3rem, 7.4vw, 4.3rem) / 1.05 var(--title);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -93,15 +95,15 @@ button, select { font: inherit; color: inherit; border-radius: 0; }
 
 /* The ledger, ruled like an account book */
 .ledger { padding: 2.2rem max(1.25rem, (100% - 66rem) / 2) 5rem; }
-.ledger h1 { font: 400 2.6rem/1.1 'Abril Fatface', Georgia, serif; }
+.ledger h1 { font: 400 2.6rem/1.1 var(--title); }
 .ledger header p { max-width: 46rem; margin-top: 0.4rem; }
 .unchecked { font-style: italic; color: var(--quiet); }
-.ledger h2 { font-size: 1.5rem; line-height: 1.25; }
-.first { margin-top: 1.8rem; }
+.ledger h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.first { margin-top: 2.4rem; }
 .first ul { display: flex; flex-wrap: wrap; column-gap: 2rem; }
 .first a { display: flex; align-items: center; min-height: 44px; }
-.ledger section + section { margin-top: 1.8rem; }
-.filters { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.8rem 1.5rem; margin-top: 0.6rem; }
+.ledger section + section { margin-top: 2.4rem; }
+.filters { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0.8rem 1.5rem; margin-top: 0.8rem; }
 .filters > div { min-width: 0; }
 .filters label { display: block; }
 .filters label { margin-bottom: 0.2rem; font-weight: 700; }
@@ -119,28 +121,29 @@ button, select { font: inherit; color: inherit; border-radius: 0; }
 .count { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; min-height: 44px; margin-top: 0.8rem; }
 
 .row { position: relative; display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) 13rem 8.5rem; border-bottom: 1px solid var(--line); }
-.row > * { padding: 0.75rem 1rem 0.85rem; }
+.row > * { padding: 1rem 1.2rem 1.1rem; }
 .row > .chapter { padding-left: 0; text-align: right; }
 .row > .said { border-left: 3px double var(--red); }
 .row > .speaker, .row > .outcome { border-left: 1px solid var(--red); }
 .row > .outcome { padding-right: 0; }
 .columns { border-bottom: 1px solid var(--ink); font-weight: 700; line-height: 1.2; }
 .columns > * { padding-block: 0.4rem; }
-li .outcome { font: 400 1.05rem/1.6 'Abril Fatface', Georgia, serif; }
-.row h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+li .outcome { font: 400 1.1rem/1.45 var(--title); }
+.row h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.45; }
+li .chapter, li .speaker { color: var(--quiet); }
 li.row:hover { background: #d5e2e7; }
-li .unopened { font: inherit; color: var(--quiet); }
+li .unopened { font: 400 1rem/1.55 var(--ours); color: var(--quiet); }
 .row h3 a::after { content: ''; position: absolute; inset: 0; } /* the whole line is the link */
 .row h3 a:focus-visible { outline: 0; }
 .row h3 a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -3px; }
-.said p { margin-top: 0.15rem; }
+.said p { margin-top: 0.25rem; font-size: 1.08rem; line-height: 1.5; }
 
 /* A prophecy: one sheet, written twice and cut apart */
-.prophecy { display: flex; flex-direction: column; overflow: clip; background: var(--desk); }
-.column { width: min(36rem, 100% - 2.5rem); margin-inline: auto; }
+.prophecy { --side: 11rem; --step: 1.6rem; --measure: 51rem; display: flex; flex-direction: column; overflow: clip; background: var(--desk); }
+.column { width: min(var(--measure), 100% - 2.5rem); margin-inline: auto; }
 /* Each half is plain paper, and its wavy edge is a strip drawn in the space the margin leaves. No masks. */
-.upper { position: relative; margin-bottom: var(--cut-high); padding: 1rem 0 2rem; }
-.lower { position: relative; padding: 1.4rem 0 2.6rem; }
+.upper { position: relative; margin-bottom: var(--cut-high); padding-top: 2rem; }
+.lower { position: relative; padding-bottom: 2.4rem; }
 .prophecy[data-outcome='unsettled'] .lower { margin-top: var(--cut-high); } /* the halves stop short of each other */
 .upper::after, .lower::before { content: ''; position: absolute; inset-inline: 0; height: var(--cut-high); }
 .upper::after { top: calc(100% - 0.5px); background: var(--cut-above) 50% 0 / var(--cut-wide) var(--cut-high) repeat-x; }
@@ -150,25 +153,31 @@ li .unopened { font: inherit; color: var(--quiet); }
 }
 @keyframes rise { from { transform: translateY(60svh); } }
 
-.upper h1 { margin-top: 0.6rem; font-size: clamp(2rem, 7vw, 2.9rem); line-height: 1.12; }
-.upper .unchecked { margin-top: 0.4rem; }
-.upper section { margin-top: 1.5rem; padding-top: 0.9rem; border-top: 1px solid var(--red); }
-.upper h2, .lower h3 { font: 700 1.05rem/1.6 'Literata', Georgia, serif; }
-.who { color: var(--quiet); }
-blockquote { margin-top: 0.4rem; font-size: 1.22rem; line-height: 1.5; }
-.words blockquote { font-size: clamp(1.35rem, 4.6vw, 1.65rem); line-height: 1.4; }
+/* Like the ledger: what it is stands in the margin, what it says stands past the red rule, and the rule
+   runs on down the sheet. What belongs together is close; what doesn't is a clear step away. */
+.upper h1, .upper .unchecked { margin-left: calc(var(--side) + var(--step) + 3px); }
+.upper h1 { margin-bottom: 1.8rem; font: 400 clamp(1.9rem, 6.4vw, 2.6rem) / 1.15 var(--title); }
+.upper .unchecked { margin-top: -1.2rem; margin-bottom: 1.6rem; }
+.part { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
+.side { padding: 0 var(--step) 1.8rem 0; line-height: 1.4; text-align: right; }
+.side, .side h2 { font-size: 1rem; font-weight: 700; }
+.who { margin-top: 0.2rem; color: var(--quiet); }
+.body { padding: 0 0 2.4rem var(--step); border-left: 3px double var(--red); }
+.body > p { max-width: 36rem; }
+.part:last-child > .body { padding-bottom: 1.6rem; }
+.quotation + .quotation { margin-top: 1.2rem; }
+blockquote { max-width: 36rem; margin-top: -0.25rem; font-size: 1.25rem; line-height: 1.5; }
+.words blockquote { margin-top: -0.45rem; font-size: clamp(1.4rem, 4.8vw, 1.7rem); line-height: 1.4; }
 .follow { display: inline-flex; align-items: center; min-height: 44px; }
-.verdict { font: 400 clamp(2.6rem, 11vw, 3.8rem) / 1.1 'Abril Fatface', Georgia, serif; }
-.verdict + * { margin-top: 0.5rem; }
-.settles { font-size: 1.3rem; }
-.lower h3 { margin-top: 1rem; }
-.joined { margin-top: 1rem; color: var(--quiet); }
-.note { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--red); }
+.came > * { padding-top: 1.4rem; }
+.came > .side { padding-top: 2.1rem; }
+.verdict { margin-bottom: 0.9rem; font: 400 clamp(2.6rem, 11vw, 3.6rem) / 1.1 var(--title); }
+.joined { margin-top: 0.7rem; color: var(--quiet); }
 .ask, .along { color: var(--paper); }
 .ask { padding: 1.4rem 1.25rem 1rem; text-align: center; }
 .ask .act { background: var(--paper); color: var(--ink); }
 .ask .act:focus-visible { outline-color: var(--paper); }
-.along { display: flex; justify-content: space-between; gap: 1.5rem; width: min(36rem, 100% - 2.5rem); margin: auto auto 0; padding: 1.4rem 0 1.6rem; }
+.along { display: flex; justify-content: space-between; gap: 1.5rem; width: min(var(--measure), 100% - 2.5rem); margin: auto auto 0; padding: 1.4rem 0 1.6rem; }
 .along a { flex: 0 1 48%; min-height: 44px; padding: 0.7rem 0.9rem; border: 1px solid currentColor; line-height: 1.4; text-decoration: none; }
 .along a:hover { background: var(--paper); color: var(--ink); }
 .along a[rel='next'] { margin-left: auto; text-align: right; }
@@ -184,7 +193,7 @@ blockquote { margin-top: 0.4rem; font-size: 1.22rem; line-height: 1.5; }
   align-items: center;
   gap: 1rem;
   min-height: 3.2rem;
-  padding: 0 max(1.25rem, (100% - 36rem) / 2);
+  padding: 0 max(1.25rem, (100% - var(--measure, 36rem)) / 2);
   background: var(--paper);
   border-bottom: 1px solid var(--red);
 }
@@ -192,9 +201,9 @@ blockquote { margin-top: 0.4rem; font-size: 1.22rem; line-height: 1.5; }
 html:is([data-view='entry'], [data-view='chapter']) { scroll-padding-top: 4.5rem; }
 
 /* A chapter */
-.book article { width: min(36rem, 100% - 2.5rem); margin-inline: auto; padding: 2.4rem 0 5rem; }
+.book article { font-size: 1.1rem; line-height: 1.65; width: min(36rem, 100% - 2.5rem); margin-inline: auto; padding: 2.4rem 0 5rem; }
 .book h1 { margin-bottom: 1.4rem; font-size: clamp(1.8rem, 6vw, 2.4rem); line-height: 1.15; }
-.book h1 span { display: block; font-size: 1.1rem; font-style: italic; }
+.book h1 span { display: block; margin-bottom: 0.3rem; font: 700 1rem/1.4 var(--ours); }
 .book article p { hyphens: auto; -webkit-hyphens: auto; }
 .book article p + p { text-indent: 1.5em; }
 mark {
@@ -228,4 +237,19 @@ mark {
   .row > .speaker { color: var(--quiet); }
   .row > :last-child { padding-bottom: 0.8rem; }
   .columns { display: none; }
+  /* The margin goes above, and the rule marks what the book gives. */
+  .prophecy { --step: 0.9rem; }
+  .upper h1, .upper .unchecked { margin-left: 0; }
+  .upper { padding-top: 1.4rem; }
+  .part { display: block; }
+  .part + .part { margin-top: 2rem; }
+  .side { padding: 0 0 0.7rem; text-align: left; }
+  .who { margin-top: 0; }
+  blockquote, .words blockquote { margin-top: 0; }
+  .ours > .body { padding-left: 0; border: 0; } /* our own words stand outside it */
+  .ours > .side { padding-bottom: 0.2rem; }
+  .body, .part:last-child > .body { padding-bottom: 0; }
+  .came > .body { padding-top: 0; }
+  .came > .side { padding-top: 1.2rem; }
+  .upper { padding-bottom: 1.4rem; }
 }

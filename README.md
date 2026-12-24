@@ -56,4 +56,4 @@ npm test
 
 ## Licence
 
-This project is under the [MIT License](LICENSE), © 2026 Ufuk Işık. Melville's text is in the public domain in the United States. The typefaces, Literata, Old Standard and Abril Fatface, are under the SIL Open Font License.
+This project is under the [MIT License](LICENSE), © 2026 Ufuk Işık. Melville's text is in the public domain in the United States. The typefaces, Literata, Libre Franklin and Abril Fatface, are under the SIL Open Font License.
