@@ -4,7 +4,11 @@ import { address } from './route.js'
 import { Quote } from './Runs.jsx'
 
 const FIRST = ['hemp-only', 'never-capsize', 'nothing-but-a-whale', 'hear-me-crack'].map(entryOf).filter(Boolean)
-const NONE = { speaker: '', outcome: '' }
+export const NO_FILTER = { search: '', speaker: '', outcome: '' }
+
+// Typed quotes and capitals shouldn't matter.
+const plain = (text) => text.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim()
+const searchable = new Map(entries.map((e) => [e.id, plain(`${e.title} ${e.words.quote} ${e.speaker} chapter ${e.chapter}`)]))
 
 function unchecked() {
   const count = entries.filter((entry) => !entry.checked).length
@@ -15,20 +19,24 @@ function unchecked() {
 
 export function Ledger({ opened, filter, onFilter }) {
   const first = useRef(null)
+  const sought = plain(filter.search)
   const shown = entries.filter(
-    (entry) => (!filter.speaker || speakerOf(entry) === filter.speaker) && (!filter.outcome || entry.outcome === filter.outcome),
+    (entry) =>
+      searchable.get(entry.id).includes(sought) &&
+      (!filter.speaker || speakerOf(entry) === filter.speaker) && (!filter.outcome || entry.outcome === filter.outcome),
   )
-  const filtered = Boolean(filter.speaker || filter.outcome)
+  const filtered = Boolean(sought || filter.speaker || filter.outcome)
   const choose = (field) => (event) => onFilter({ ...filter, [field]: event.target.value })
   const warning = unchecked()
 
   return (
     <main className="ledger">
       <header>
-        <h1 tabIndex={-1}>Hemp Only</h1>
+        <h1 tabIndex={-1}>The Omen Ledger</h1>
         <p>
           Prophecies and omens in <em>Moby-Dick</em>, held to the last letter of their word
         </p>
+        <p>Choose an omen, read what was said and how it was taken, then see what came of it.</p>
         {warning && <p className="unchecked">{warning}</p>}
       </header>
 
@@ -44,11 +52,15 @@ export function Ledger({ opened, filter, onFilter }) {
       </section>
 
       <section aria-labelledby="all">
-        <h2 id="all">The ledger</h2>
+        <h2 id="all">All the omens</h2>
         <div className="filters">
           <div>
+            <label htmlFor="search">Search</label>
+            <input id="search" type="search" ref={first} autoComplete="off" placeholder="A word, a name, a chapter" value={filter.search} onChange={choose('search')} />
+          </div>
+          <div>
             <label htmlFor="speaker">Speaker</label>
-            <select id="speaker" ref={first} value={filter.speaker} onChange={choose('speaker')}>
+            <select id="speaker" value={filter.speaker} onChange={choose('speaker')}>
               <option value="">Anyone</option>
               {speakers.map((speaker) => (
                 <option key={speaker}>{speaker}</option>
@@ -70,19 +82,19 @@ export function Ledger({ opened, filter, onFilter }) {
         </div>
         <div className="count">
           <p role="status">
-            {!filtered && `${entries.length} entries, in the book’s order`}
+            {!filtered && `${entries.length} entries, in the book’s order${opened.length ? `. You have opened ${opened.length}.` : ''}`}
             {filtered && shown.length > 0 && `${shown.length} of ${entries.length} entries`}
-            {filtered && !shown.length && 'No entry matches both.'}
+            {filtered && !shown.length && 'No entry matches.'}
           </p>
           {filtered && (
             <button
               className="plain"
               onClick={() => {
-                onFilter(NONE)
+                onFilter(NO_FILTER)
                 first.current.focus()
               }}
             >
-              Clear the filters
+              Show all
             </button>
           )}
         </div>
@@ -111,7 +123,11 @@ export function Ledger({ opened, filter, onFilter }) {
                     </p>
                   </div>
                   <span className="speaker">{entry.speaker}</span>
-                  <span className="outcome">{(filter.outcome || opened.includes(entry.id)) && OUTCOMES[entry.outcome]}</span>
+                  {filter.outcome || opened.includes(entry.id) ? (
+                    <span className="outcome">{OUTCOMES[entry.outcome]}</span>
+                  ) : (
+                    <span className="outcome unopened">Not opened</span>
+                  )}
                 </li>
               ))}
             </ol>

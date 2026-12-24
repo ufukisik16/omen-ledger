@@ -9,7 +9,7 @@ export function Title({ onOpen }) {
         aria-label="Engraving, from inside a whale-boat: a line rises out of its tub, throws one open loop in the air, and runs out taut over the side toward a spout on the horizon."
         style={{ '--plate': `url(${line})` }}
       />
-      <h1 tabIndex={-1}>Hemp Only</h1>
+      <h1 tabIndex={-1}>The Omen Ledger</h1>
       <p className="what">
         Prophecies and omens in <em>Moby-Dick</em>, held to the last letter of their word
       </p>

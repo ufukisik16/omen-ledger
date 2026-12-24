@@ -1,4 +1,4 @@
-# Roadmap: Hemp Only
+# Roadmap: The Omen Ledger
 
 Written 24 December 2026. A project made for the love of the book, with no revenue or growth goal.
 

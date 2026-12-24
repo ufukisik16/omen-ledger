@@ -34,13 +34,13 @@ function Lower({ entry, onFollow, ref }) {
         ))}
         {gap && (
           <>
-            <h3>Where they part</h3>
+            <h3>How it differs from what was heard</h3>
             <p>{gap}</p>
           </>
         )}
         {joined && (
           <p className="joined">
-            {joined === 'stated' ? 'The book itself joins these.' : 'The book gives both. Joining them is our reading.'}
+            {joined === 'stated' ? 'The book itself makes this connection.' : 'The book never makes this connection outright. It is our reading.'}
           </p>
         )}
         <p className="note">{note}</p>
@@ -70,11 +70,14 @@ export function Prophecy({ entry, open, onAsk, onFollow }) {
 
   return (
     <main className="prophecy" style={cut} data-outcome={open ? entry.outcome : undefined}>
+      <nav className="bar" aria-label="Ledger">
+        <a href={LEDGER}>Back to the ledger</a>
+        <span>
+          {at + 1} of {entries.length}
+        </span>
+      </nav>
       <div className="upper">
         <div className="column">
-          <nav aria-label="Ledger">
-            <a href={LEDGER}>The ledger</a>
-          </nav>
           <h1 tabIndex={-1}>{entry.title}</h1>
           {!entry.checked && <p className="unchecked">Drafted by an AI agent. Nobody has checked it against the book yet.</p>}
           <section className="words" aria-labelledby="said">
@@ -106,15 +109,15 @@ export function Prophecy({ entry, open, onAsk, onFollow }) {
         </div>
       )}
 
-      <nav className="along" aria-label="Earlier and later">
+      <nav className="along" aria-label="Previous and next">
         {earlier && (
           <a href={address(earlier.id)} rel="prev">
-            <span>Earlier</span> {earlier.title}
+            <span>Previous</span> {earlier.title}
           </a>
         )}
         {later && (
           <a href={address(later.id)} rel="next">
-            <span>Later</span> {later.title}
+            <span>Next</span> {later.title}
           </a>
         )}
       </nav>

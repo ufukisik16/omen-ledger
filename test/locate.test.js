@@ -35,8 +35,8 @@ test('every quotation is in its chapter, exactly once', () => {
   })
 })
 
-test('the count is of the shipped entries, all of them unchecked', () => {
-  expect(count(locate(book, rawEntries).entries)).toEqual({ entries: 42, gaps: 12, unchecked: 42, stop: false })
+test('the count is of the shipped entries, all of them checked', () => {
+  expect(count(locate(book, rawEntries).entries)).toEqual({ entries: 42, gaps: 12, unchecked: 0, stop: false })
 })
 
 const twice = 'that tempestuous wind' // stands twice in chapter 2
@@ -120,7 +120,7 @@ test('npm run check passes the shipped data and prints its counts', () => {
   const { status, output } = check()
   expect(output).toContain('42 entries, every quotation found once (12 passable, 18 good, 25 excellent)')
   expect(output).toContain('42 entries (at least 12), 12 gaps (at least 5)')
-  expect(output).toContain('42 of 42 entries are not yet checked')
+  expect(output).toContain('0 of 42 entries are not yet checked')
   expect(output).toContain('The stop rule does not apply.')
   expect(status).toBe(0)
 })

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs'
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -7,7 +8,7 @@ import { chapterOf, entries, entryOf, quotations, speakerOf } from '../src/book.
 import { runs } from '../src/pieces.js'
 import { address, parse } from '../src/route.js'
 
-const KEY = 'hemp-only'
+const KEY = 'omen-ledger'
 const ASK = 'See what came of it'
 
 beforeEach(() => {
@@ -20,7 +21,7 @@ afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
   delete window.matchMedia
-  for (const entry of entries) entry.checked = false
+  for (const entry of entries) entry.checked = true
 })
 
 function open(hash = '#/', { warned = true, opened = [] } = {}) {
@@ -55,7 +56,7 @@ test.each(['', '#/', '#/hemp-only', '#/hemp-only/proof-1', '#/nonsense'])('the f
   expect(text()).toContain('This gives away the ending.')
   expect(document.querySelectorAll('main')).toHaveLength(1)
   expect(document.querySelector('.ledger, .prophecy, .book, a, li, blockquote, mark')).toBeNull()
-  expect(document.title).toBe('Hemp Only')
+  expect(document.title).toBe('The Omen Ledger')
 })
 
 test.each([
@@ -110,10 +111,10 @@ test.each(entries.map((entry) => [entry.id, entry]))('%s: the words and the hear
   expect(lower.querySelector('h2').textContent.toLowerCase()).toBe(entry.outcome)
   expect([...lower.querySelectorAll('blockquote')].map((q) => q.textContent)).toEqual((entry.proof ?? []).map(({ quote }) => quote))
   expect(lower.textContent).toContain(entry.note)
-  expect(lower.textContent.includes('Where they part')).toBe(Boolean(entry.gap))
+  expect(lower.textContent.includes('How it differs from what was heard')).toBe(Boolean(entry.gap))
   if (entry.gap) expect(lower.textContent).toContain(entry.gap)
-  expect(lower.textContent.includes('The book itself joins these.')).toBe(entry.joined === 'stated')
-  expect(lower.textContent.includes('Joining them is our reading.')).toBe(entry.joined === 'inferred')
+  expect(lower.textContent.includes('The book itself makes this connection.')).toBe(entry.joined === 'stated')
+  expect(lower.textContent.includes('It is our reading.')).toBe(entry.joined === 'inferred')
   expect(lower.textContent.includes('The book never settles this one.')).toBe(entry.outcome === 'unsettled')
   expect(lower.textContent.includes('There is no passage to show.')).toBe(!entry.proof)
   if (entry.outcome === 'unsettled') expect(lower.textContent).not.toContain('Kept')
@@ -121,17 +122,17 @@ test.each(entries.map((entry) => [entry.id, entry]))('%s: the words and the hear
 
 test('an entry leads to the ones beside it, and to the ledger', async () => {
   const { user } = open(address(entries[0].id))
-  expect(screen.queryByRole('link', { name: /^Earlier/ })).toBeNull()
-  await user.click(screen.getByRole('link', { name: /^Later/ }))
+  expect(screen.queryByRole('link', { name: /^Previous/ })).toBeNull()
+  await user.click(screen.getByRole('link', { name: /^Next/ }))
   await waitFor(() => expect(heading()).toBe(entries[1].title))
   expect(document.activeElement).toBe(document.querySelector('h1'))
   expectHidden(entries[1])
-  await user.click(screen.getByRole('link', { name: /^Earlier/ }))
+  await user.click(screen.getByRole('link', { name: /^Previous/ }))
   await waitFor(() => expect(heading()).toBe(entries[0].title))
-  await user.click(screen.getByRole('link', { name: 'The ledger' }))
+  await user.click(screen.getByRole('link', { name: 'Back to the ledger' }))
   await waitFor(() => expect(document.querySelector('.ledger')).toBeTruthy())
   await go(address(entries.at(-1).id))
-  expect(screen.queryByRole('link', { name: /^Later/ })).toBeNull()
+  expect(screen.queryByRole('link', { name: /^Next/ })).toBeNull()
 })
 
 // REQ-06 and INV-1
@@ -199,7 +200,7 @@ test('the ledger lists every entry in order, with outcomes only for those opened
   expect(titles()).toEqual(entries.map(({ title }) => title))
   expect(rows().map((row) => row.querySelector('.said p').textContent)).toEqual(entries.map(({ words }) => words.quote))
   const expected = { 'hemp-only': 'Kept', 'left-arm': 'Unsettled' }
-  expect(outcomes()).toEqual(entries.map(({ id }) => expected[id] ?? ''))
+  expect(outcomes()).toEqual(entries.map(({ id }) => expected[id] ?? 'Not opened'))
   const first = within(screen.getByRole('region', { name: 'Four to start with' }))
   expect(first.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#/hemp-only', '#/never-capsize', '#/nothing-but-a-whale', '#/hear-me-crack'])
 })
@@ -215,7 +216,7 @@ test('the filters narrow the list and count it, and an outcome shows only when a
   }
   await user.selectOptions(speaker, 'Ahab')
   expectOnly((e) => speakerOf(e) === 'Ahab')
-  expect(outcomes().join('')).toBe('')
+  expect(new Set(outcomes())).toEqual(new Set(['Not opened']))
   await user.selectOptions(outcome, 'broken')
   expectOnly((e) => speakerOf(e) === 'Ahab' && e.outcome === 'broken')
   expect(new Set(outcomes())).toEqual(new Set(['Broken']))
@@ -224,14 +225,15 @@ test('the filters narrow the list and count it, and an outcome shows only when a
 
   await user.selectOptions(speaker, 'Fedallah')
   expect(rows()).toHaveLength(0)
-  expect(screen.getByRole('status').textContent).toBe('No entry matches both.')
-  await user.click(button('Clear the filters'))
+  expect(screen.getByRole('status').textContent).toBe('No entry matches.')
+  await user.click(button('Show all'))
   expect(rows()).toHaveLength(42)
-  expect(outcomes().join('')).toBe('')
-  expect(document.activeElement).toBe(speaker)
+  expect(new Set(outcomes())).toEqual(new Set(['Not opened']))
+  expect(document.activeElement).toBe(screen.getByLabelText('Search'))
 })
 
 test('entries are called unchecked for as long as the data says so', () => {
+  for (const entry of entries) entry.checked = false
   open('#/').unmount()
   render(<App />)
   expect(text()).toContain('All 42 entries were drafted by an AI agent, and no person has checked them yet.')
@@ -302,4 +304,27 @@ test('entries opened in another tab are not forgotten', async () => {
   localStorage.setItem(KEY, JSON.stringify({ warned: true, opened: ['hemp-only'] }))
   await user.click(button(ASK))
   expect(JSON.parse(localStorage.getItem(KEY)).opened.sort()).toEqual(['hemp-only', 'left-arm'])
+})
+
+test('the search finds titles, words, speakers and chapters, however they are typed', async () => {
+  const { user } = open('#/')
+  const search = screen.getByLabelText('Search')
+  for (const [typed, id] of [['HEMP  only', 'hemp-only'], ["elijah's left", 'left-arm'], ['chapter 117', 'hemp-only'], ['gayhead', 'tistig']]) {
+    await user.clear(search)
+    await user.type(search, typed)
+    expect(titles()).toContain(entryOf(id).title)
+    expect(rows().length).toBeLessThan(42)
+  }
+  await user.clear(search)
+  await user.type(search, 'zzz')
+  expect(screen.getByRole('status').textContent).toBe('No entry matches.')
+  await user.clear(search)
+  await user.type(search, ' ')
+  expect(rows()).toHaveLength(42)
+})
+
+test('nothing that holds text is masked, because Safari can drop a mask and the text with it', () => {
+  const rules = readFileSync('src/style.css', 'utf8').match(/[^{}]+\{[^{}]*\bmask[^{}]*\}/g)
+  expect(rules.length).toBeGreaterThan(0)
+  for (const rule of rules) expect(rule.replace(/\/\*[\s\S]*?\*\//g, '').trim()).toMatch(/^\.plate \{/)
 })

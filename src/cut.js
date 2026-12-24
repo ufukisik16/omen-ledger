@@ -11,10 +11,22 @@ const tile = (inside) =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDE}" height="${HIGH}" viewBox="0 0 ${WIDE} ${HIGH}">${inside}</svg>`,
   )}")`
 
+// Paper up to the curve, with its laid lines, and the inked edge. These are drawn, not masked: Safari
+// has been seen to drop part of a mask, and the text under it goes too.
+// Everything runs past the sides of the tile, or a faint seam shows where it repeats.
+const LAID = Array.from({ length: HIGH / 4 }, (_, i) => `M-9 ${i * 4 + 0.5}H${WIDE + 9}`).join('')
+const edge = (side) => {
+  const paper = `M-9 ${side}V22H0${CURVE}H${WIDE + 9}V${side}z`
+  return tile(
+    `<clipPath id="c"><path d="${paper}"/></clipPath><path d="${paper}" fill="#e9f0f2"/>` +
+      `<path d="${LAID}" clip-path="url(#c)" stroke="#c3d2d8" stroke-opacity=".28"/>` +
+      `<path d="M0 22${CURVE}" fill="none" stroke="#2a1f18" stroke-width="2.5" stroke-linecap="square"/>`,
+  )
+}
+
 export const cut = {
   '--cut-wide': `${WIDE}px`,
   '--cut-high': `${HIGH}px`,
-  '--cut-above': tile(`<path d="M0 22${CURVE}V0H0z"/>`),
-  '--cut-below': tile(`<path d="M0 22${CURVE}V${HIGH}H0z"/>`),
-  '--cut-line': tile(`<path d="M0 22${CURVE}" fill="none" stroke="#2a1f18" stroke-width="2.5" stroke-linecap="square"/>`),
+  '--cut-above': edge(0),
+  '--cut-below': edge(HIGH),
 }

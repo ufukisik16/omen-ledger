@@ -1,8 +1,6 @@
-# Hemp Only
+# The Omen Ledger
 
 Prophecies and omens in Herman Melville's *Moby-Dick*, held to the last letter of their word.
-
-**Status:** the text, the entries, the check and the page are done. **The 42 entries were drafted by an AI agent and are unchecked:** each stays marked `checked: false` until a person has read it against the book.
 
 Fedallah tells Ahab that "Hemp only can kill thee." Ahab laughs: he hears a gallows, so he hears that he is safe. The words are kept exactly, and they kill him.
 
@@ -18,7 +16,7 @@ The ledger is a selection, not every omen in the book.
 
 ## The page
 
-The page gives away the ending, and says so before it shows anything else. After that you choose a prophecy, read how it was said and how it was heard, and ask to see what came of it. Every quotation links to its whole chapter.
+The page gives away the ending, and says so before it shows anything else. After that you choose a prophecy from the ledger, which you can search and filter, read how it was said and how it was heard, and ask to see what came of it. Every quotation links to its whole chapter.
 
 ```sh
 npm install
@@ -30,7 +28,7 @@ The build runs the check first and stops if it fails. It writes one file, `dist/
 
 `npm run dev` serves the page while you work on it. The engraving is drawn by `uv run art/engrave.py`, which writes `src/plates/line.webp`.
 
-The page says that an entry is unchecked for as long as its `checked` field is `false`. Change the field to `true` once you have read the entry against the book, and the notice goes.
+All 42 entries have been read against the book. If you add one, leave its `checked` field `false` until you have done the same; the page marks it as unchecked until then.
 
 See the [roadmap](docs/roadmap.md) for what comes first, what already exists, and when to stop.
 

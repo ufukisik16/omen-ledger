@@ -1,23 +1,24 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { entryOf } from './book.js'
 import { Chapter } from './Chapter.jsx'
-import { Ledger } from './Ledger.jsx'
+import { Ledger, NO_FILTER } from './Ledger.jsx'
 import { recall, remember } from './memory.js'
 import { Prophecy } from './Prophecy.jsx'
 import { address, LEDGER, parse } from './route.js'
 import { Title } from './Title.jsx'
 
+const BAR = 64 // the height of the bar that stays in view
 const here = () => window.location.hash || LEDGER
 const scrollTo = (top) => window.scrollTo({ top, behavior: 'instant' })
 const inView = (element) => {
   const { top, bottom } = element.getBoundingClientRect()
-  return top >= 0 && bottom <= window.innerHeight
+  return top >= BAR && bottom <= window.innerHeight
 }
 
 export function App() {
   const [seen, setSeen] = useState(recall)
   const [hash, setHash] = useState(() => window.location.hash)
-  const [filter, setFilter] = useState({ speaker: '', outcome: '' })
+  const [filter, setFilter] = useState(NO_FILTER)
   const followed = useRef(null) // the address of the last quotation link used
   const leaving = useRef(false) // so that a second Escape doesn't go back twice
   const places = useRef(new Map()) // how far down each address was left
@@ -55,7 +56,7 @@ export function App() {
     const from = last.current
     last.current = { view, id, part }
     document.documentElement.dataset.view = view
-    document.title = entry ? `${entry.title} | Hemp Only` : 'Hemp Only'
+    document.title = entry ? `${entry.title} | The Omen Ledger` : 'The Omen Ledger'
     if (view === 'chapter') {
       const mark = document.getElementById('passage')
       mark.focus({ preventScroll: true })

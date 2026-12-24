@@ -1,6 +1,6 @@
 import { entryOf } from './book.js'
 
-const KEY = 'hemp-only'
+const KEY = 'omen-ledger'
 
 /** What this reader has seen: the warning, and which entries they have opened. */
 export function recall() {
