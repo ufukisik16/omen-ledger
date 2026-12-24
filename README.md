@@ -2,6 +2,8 @@
 
 Prophecies and omens in Herman Melville's *Moby-Dick*, held to the last letter of their word.
 
+**[Read it here](https://ufukisik16.github.io/omen-ledger/)**, on a computer or a phone. It gives away the ending.
+
 Fedallah tells Ahab that "Hemp only can kill thee." Ahab laughs: he hears a gallows, so he hears that he is safe. The words are kept exactly, and they kill him.
 
 This project treats each prophecy as a contract. It sets three things side by side, each quoted from the book:
@@ -51,3 +53,7 @@ npm test
 *Moby-Dick* was published in 1851 and Melville died in 1891. The text comes from [Project Gutenberg #2701](https://www.gutenberg.org/ebooks/2701). Notes in modern editions may still be in copyright, so none are used.
 
 `npm run extract` downloads it and writes `data/book.json`: the Etymology, the Extracts, chapters 1 to 135 and the Epilogue, with italics marked. The wording is left as Gutenberg has it. If the download has changed since the entries were made, nothing is written.
+
+## Licence
+
+This project is under the [MIT License](LICENSE), © 2026 Ufuk Işık. Melville's text is in the public domain in the United States. The typefaces, Literata, Old Standard and Abril Fatface, are under the SIL Open Font License.
