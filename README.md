@@ -1,6 +1,6 @@
 # The Omen Ledger
 
-[![The title page: an engraving of a whale-line rising from its tub in one open loop, above the words The Omen Ledger](docs/title-page.jpg)](https://ufukisik16.github.io/omen-ledger/)
+[![The ledger: a list of omens, with an engraving of the Pequod under sail and a whale's tail ahead of her](docs/ledger.jpg)](https://ufukisik16.github.io/omen-ledger/)
 
 Prophecies and omens in Herman Melville's *Moby-Dick*, held to the last letter of their word.
 
